@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблиця</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        #controls {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #colorPicker {
+            width: 50px;
+            height: 30px;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        #table-container table {
+            border-collapse: collapse;
+        }
+
+        #table-container td {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #555;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .target-cell {
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #f0f0f0;
+        }
+
+        a {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #205e93;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<br><br> <a href="task1.html">Завдання 1 (Форма)</a>
+
+    <h2>Таблиця</h2>
+
+    <div id="controls">
+        <label for="colorPicker">Оберіть колір:</label>
+        <input type="color" id="colorPicker" value="#FFFF00"> </div>
+
+    <div id="table-container"></div>
+
+    <script>
+        const ROWS = 6;
+        const COLS = 6;
+        const MY_VARIANT = 6;
+        const tableContainer = document.getElementById('table-container');
+        const colorPicker = document.getElementById('colorPicker');
+        const targetRow = 0;
+        const targetCol = 5;
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function createTable() {
+            const table = document.createElement('table');
+            let cellCounter = 1;
+
+            for (let i = 0; i < ROWS; i++) {
+                const tr = document.createElement('tr');
+                for (let j = 0; j < COLS; j++) {
+                    const td = document.createElement('td');
+                    td.textContent = cellCounter;
+                    td.dataset.row = i;
+                    td.dataset.col = j;
+                    td.id = `cell-${cellCounter}`;
+
+                    if (cellCounter === MY_VARIANT) {
+                        td.classList.add('target-cell');
+
+                        td.addEventListener('mouseover', function(event) {
+                            event.target.style.backgroundColor = getRandomColor();
+                        });
+
+                        td.addEventListener('click', function(event) {
+                            event.target.style.backgroundColor = colorPicker.value;
+                        });
+
+                        td.addEventListener('dblclick', function(event) {
+                            const selectedColor = colorPicker.value;
+
+                            paintRectangle(selectedColor);
+                        });
+                    }
+
+                    tr.appendChild(td);
+                    cellCounter++;
+                }
+                table.appendChild(tr);
+            }
+            tableContainer.appendChild(table);
+        }
+
+        function paintRectangle(color) {
+            for (let i = targetRow; i <= 3; i++) {
+                for (let j = 0; j <= targetCol; j++) {
+
+                    const cellNum = (i * COLS) + j + 1;
+                    const cellToPaint = document.getElementById(`cell-${cellNum}`);
+                    
+                    if (cellToPaint) {
+                        cellToPaint.style.backgroundColor = color;
+                    }
+                }
+            }
+        }
+
+
+        createTable();
+    </script>
+
+</body>
+</html>

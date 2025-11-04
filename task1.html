@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        #userInfoForm {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            width: 400px;
+        }
+        .form-row {
+            margin-bottom: 15px;
+        }
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-row input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-row input.error {
+            border-color: #e74c3c;
+            background-color: #fff6f5;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        a {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #205e93;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<a href="task2.html">Завдання 2 (Таблиця)</a>
+
+<form id="userInfoForm">
+    <h2>Форма перевірки даних</h2>
+
+    <div class="form-row">
+        <label for="fullName">ПІБ:</label>
+        <input type="text" id="fullName" placeholder="У форматі Прізвище І. Б.">
+    </div>
+
+    <div class="form-row">
+        <label for="dob">Дата народження:</label>
+        <input type="text" id="dob" placeholder="У форматі xx.xx.xxxx">
+    </div>
+
+    <div class="form-row">
+        <label for="address">Адреса:</label>
+        <input type="text" id="address" placeholder="У форматі м. 'Назва міста'">
+    </div>
+
+    <div class="form-row">
+        <label for="email">Емейл:</label>
+        <input type="text" id="email" placeholder="У форматі user@example.com">
+    </div>
+
+    <div class="form-row">
+        <label for="telegram">Телеграм:</label>
+        <input type="text" id="telegram" placeholder="У форматі @username">
+    </div>
+
+    <button type="button" id="validateButton">Перевірити</button>
+</form>
+
+
+<script>
+    document.getElementById('validateButton').addEventListener('click', function() {
+
+        const inputs = {
+            fullName: document.getElementById('fullName'),
+            dob: document.getElementById('dob'),
+            address: document.getElementById('address'),
+            email: document.getElementById('email'),
+            telegram: document.getElementById('telegram')
+        };
+
+        const regexPatterns = {
+
+            fullName: /^[А-ЯІЇЄҐ][а-яіїєґ']+\s[А-ЯІЇЄҐ]\.\s[А-ЯІЇЄҐ]\.$/,
+
+            dob: /^\d{2}\.\d{2}\.\d{4}$/,
+
+            address: /^м\.\s[А-ЯІЇЄҐа-яіїєґ'-\s]+$/,
+
+            email: /^[a-zA-Z0-9.]+@[a-zA-Z0-9.]+\.com$/,
+
+            telegram: /^@[A-Za-z0-9_]{5,32}$/
+        };
+
+        let allValid = true;
+        let successMessage = "Введена інформація:\n\n";
+
+        for (const key in inputs) {
+            const input = inputs[key];
+            const regex = regexPatterns[key];
+            const value = input.value;
+
+            if (regex.test(value)) {
+                input.classList.remove('error');
+                successMessage += `${input.labels[0].textContent} ${value}\n`;
+            } else {
+                input.classList.add('error');
+                allValid = false;
+            }
+        }
+
+        if (allValid) {
+            alert(successMessage);
+        } else {
+            console.log("Форма містить помилки. Будь ласка, виправте виділені поля.");
+        }
+    });
+</script>
+
+</body>
+</html>
